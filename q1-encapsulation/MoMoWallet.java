@@ -70,4 +70,17 @@ public class MoMoWallet {
         to.deposit(amount);
         return true;
     }
+
+    public boolean changePin(String oldPin, String newPin) {
+        if (!this.pin.equals(oldPin) || newPin == null || newPin.length() != 4) {
+            return false;
+        }
+        for (int i = 0; i < newPin.length(); i++) {
+            if (!Character.isDigit(newPin.charAt(i))) {
+                return false;
+            }
+        }
+        this.pin = newPin;
+        return true;
+    }
 }
