@@ -58,4 +58,16 @@ public class MoMoWallet {
             return true;
         }
     }
+
+    public boolean transfer(MoMoWallet to, double amount, String pin) {
+        if (to == null || to == this) {
+            return false;
+        }
+        if (!withdraw(amount, pin)) {
+            return false;
+        }
+
+        to.deposit(amount);
+        return true;
+    }
 }
