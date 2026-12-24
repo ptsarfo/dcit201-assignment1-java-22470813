@@ -23,4 +23,8 @@ public class CommissionEmployee extends Employee {
     public String getRole() {
         return "Commission";
     }
+
+    public double getSalesTotal() {
+        return salesTotal;
+    }
 }

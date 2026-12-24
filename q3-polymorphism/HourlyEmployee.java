@@ -27,4 +27,8 @@ public class HourlyEmployee extends Employee {
     public String getRole() {
         return "Hourly";
     }
+
+    public double getHoursWorked() {
+        return hoursWorked;
+    }
 }
