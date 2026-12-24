@@ -25,4 +25,16 @@ public abstract class Notification {
     public abstract boolean isValidRecipient();
 
     public abstract double getCost();
+
+    public final String send() {
+        if (!isValidRecipient()) {
+            return "FAILED (" + getChannel() + "): Invalid recipient " + getRecipient();
+        }
+
+        String preview = getMessage();
+        if (getMessage().length() > 30) {
+            preview = message.substring(0, 30) + "...";
+        }
+        return getChannel() + " to " + getRecipient() + ": " + preview + " | cost GHS " + getCost();
+    }
 }
