@@ -108,4 +108,5 @@ public class MoMoWallet {
     public String toString() {
         return String.format("%s (%s): GHS %.2f", ownerName, getMaskedPhone(), balance);
     }
+
 }
